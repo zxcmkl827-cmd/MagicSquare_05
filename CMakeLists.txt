@@ -33,3 +33,5 @@ if(GTest_FOUND)
   include(GoogleTest)
   gtest_discover_tests(magic_square_entity_tests)
 endif()
+
+
