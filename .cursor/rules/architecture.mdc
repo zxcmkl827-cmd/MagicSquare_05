@@ -1,0 +1,46 @@
+---
+description: MagicSquare 프로젝트의 ECB 아키텍처 규칙
+alwaysApply: true
+---
+
+# 아키텍처
+
+MagicSquare는 ECB 패턴을 사용한다.
+
+## Boundary 레이어
+
+`boundary` 레이어는 UI, API, CLI 어댑터를 포함한 외부 입력과 출력을
+담당한다.
+
+- 사용자 입력을 검증 가능한 요청 데이터로 변환한다.
+- 출력 형식과 에러 메시지를 담당한다.
+- 마방진 생성 또는 검증 규칙을 직접 구현하지 않는다.
+
+## Control 레이어
+
+`control` 레이어는 비즈니스 흐름을 담당한다.
+
+- boundary 컴포넌트에서 요청을 받는다.
+- 마방진 생성과 검증 흐름을 조율한다.
+- boundary 구현 세부사항에 의존하지 않고 entity 규칙을 조합한다.
+
+## Entity 레이어
+
+`entity` 레이어는 도메인 데이터와 규칙을 담당한다.
+
+- 마방진 데이터 구조와 불변 조건을 표현한다.
+- 행, 열, 대각선 합 검증 규칙을 소유한다.
+- control 또는 boundary 구현 세부사항에 의존하지 않는다.
+
+## 의존성 방향
+
+허용되는 의존성:
+
+- `boundary -> control`
+- `control -> entity`
+
+금지되는 의존성:
+
+- `entity -> control`
+- `entity -> boundary`
+- `control -> boundary`
